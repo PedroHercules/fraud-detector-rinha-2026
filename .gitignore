@@ -1,0 +1,5 @@
+# Windows/WSL metadata files
+resources/*:Zone.Identifier
+
+# Local/generated resource files
+resources/references.json

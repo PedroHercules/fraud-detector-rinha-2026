@@ -1,0 +1,53 @@
+services:
+  api1:
+    image: pedrohhercules/fraud-detector-api:latest
+    platform: linux/amd64
+    privileged: false
+    networks:
+      - backend
+    cpus: "0.40"
+    mem_limit: 170m
+    deploy:
+      resources:
+        limits:
+          cpus: "0.40"
+          memory: 170MB
+
+  api2:
+    image: pedrohhercules/fraud-detector-api:latest
+    platform: linux/amd64
+    privileged: false
+    networks:
+      - backend
+    cpus: "0.40"
+    mem_limit: 170m
+    deploy:
+      resources:
+        limits:
+          cpus: "0.40"
+          memory: 170MB
+
+  load-balancer:
+    image: nginx:1.27-alpine
+    platform: linux/amd64
+    privileged: false
+    ports:
+      - "9999:9999"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - api1
+      - api2
+    networks:
+      - backend
+    cpus: "0.20"
+    mem_limit: 10m
+    deploy:
+      resources:
+        limits:
+          cpus: "0.20"
+          memory: 10MB
+
+networks:
+  backend:
+    driver: bridge

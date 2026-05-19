@@ -1,0 +1,9 @@
+.git
+.gitignore
+
+resources/references.json
+resources/references.json.gz
+*:Zone.Identifier
+
+tmp
+*.test
