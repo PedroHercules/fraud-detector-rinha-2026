@@ -1,0 +1,10 @@
+{
+  "participants": ["Pedro Hercules"],
+  "social": [
+    "https://github.com/PedroHercules",
+    "https://www.linkedin.com/in/pedro-hercules/"
+  ],
+  "source-code-repo": "https://github.com/PedroHercules/fraud-detector-rinha-2026",
+  "stack": ["go", "nginx", "docker"],
+  "open_to_work": false
+}
